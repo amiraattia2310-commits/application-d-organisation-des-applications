@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mes révisions</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{--bg:#f3f6fb;--surface:#fff;--ink:#17233c;--muted:#5d6b86;--line:#d5deec;--grid:#e3eaf6;--hl:#ffe14d;--ok:#1f9d74;--accent:#2d4fd6;--danger:#c63d3d;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1628;--surface:#18223a;--ink:#eaf0ff;--muted:#9aa8c7;--line:#2b3858;--grid:#17213a;--hl:#ffe14d;--ok:#47d1a0;--accent:#7f9bff;--danger:#ff7a7a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1628;--surface:#18223a;--ink:#eaf0ff;--muted:#9aa8c7;--line:#2b3858;--grid:#17213a;--ok:#47d1a0;--accent:#7f9bff;--danger:#ff7a7a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin:12px 0 24px}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:800}
+h1 mark{background:var(--hl);color:#17233c;padding:0 .15em;border-radius:4px}
+.sub{color:var(--muted);margin:6px 0 0;max-width:46ch}
+.progress{min-width:220px}
+.bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.progress p{margin:6px 0 0;font-weight:700}
+section{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:20px}
+h2{font-size:1.4rem;margin-bottom:12px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+label{display:grid;gap:4px;font-size:.9rem;color:var(--muted)}
+input,select,button{font:inherit;color:inherit}
+input,select{padding:9px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
+button{cursor:pointer;border:0;border-radius:8px;padding:10px 16px;font-weight:700;background:var(--accent);color:#fff}
+:root:not([data-theme="light"]) button.primary{color:#0f1628}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(130px,1fr));gap:8px;overflow-x:auto;padding-bottom:6px}
+.day{border:1px solid var(--line);border-radius:8px;padding:8px;min-height:120px;background:var(--bg)}
+.day.today{border:2px solid var(--accent)}
+.day h3{font-size:.95rem;margin-bottom:6px}
+.chip{display:block;font-size:.85rem;padding:4px 6px;border-radius:5px;margin-bottom:4px;border-left:5px solid var(--c);background:var(--surface)}
+.chip.done{text-decoration:line-through;opacity:.55}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tools button.on{background:var(--ink);color:var(--bg)}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-left:8px solid var(--c);border-radius:8px;background:var(--bg)}
+li.done .t{text-decoration:line-through;color:var(--muted)}
+li input{width:22px;height:22px;accent-color:var(--ok)}
+.t{font-weight:700}.m{font-size:.88rem;color:var(--muted)}
+.late{color:var(--danger);font-weight:700}
+li button{padding:6px 10px;background:transparent;color:var(--danger);border:1.5px solid var(--line)}
+.empty{color:var(--muted);padding:12px 0}
+.timer{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.clock{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:3.4rem;font-weight:800;min-width:5ch}
+@media (max-width:560px){li{grid-template-columns:auto 1fr}li button{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div>
+  <h1>Mes <mark>révisions</mark></h1>
+  <p class="sub">Ajoute tes matières à réviser, planifie-les sur la semaine et coche ce qui est fait.</p>
+ </div>
+ <div class="progress" aria-live="polite">
+  <div class="bar"><i id="fill"></i></div>
+  <p id="stat">0 tâche</p>
+ </div>
+</header>
+
+<section>
+ <h2>Ajouter une séance de révision</h2>
+ <form id="f">
+  <label>Matière<input id="subj" required maxlength="30" placeholder="Maths, Histoire…" list="subjects"><datalist id="subjects"></datalist></label>
+  <label>Sujet à réviser<input id="title" required maxlength="60" placeholder="Chapitre 4, les dérivées"></label>
+  <label>Date<input id="date" type="date" required></label>
+  <label>Durée (min)<input id="dur" type="number" min="5" step="5" value="45"></label>
+  <button class="primary" type="submit">Ajouter la séance</button>
+ </form>
+</section>
+
+<section>
+ <h2>Semaine en cours</h2>
+ <div class="week" id="week"></div>
+</section>
+
+<section>
+ <h2>Toutes les séances</h2>
+ <div class="tools" id="filters">
+  <button class="ghost on" data-f="all">Toutes</button>
+  <button class="ghost" data-f="todo">À faire</button>
+  <button class="ghost" data-f="done">Terminées</button>
+ </div>
+ <ul id="list"></ul>
+</section>
+
+<section>
+ <h2>Minuteur de concentration</h2>
+ <div class="timer">
+  <div class="clock" id="clock" role="timer">25:00</div>
+  <button class="primary" id="go">Démarrer</button>
+  <button class="ghost" id="reset">Réinitialiser</button>
+  <label style="grid-auto-flow:column;align-items:center">Durée
+   <select id="len"><option value="25">25 min</option><option value="45">45 min</option><option value="15">15 min</option><option value="5">5 min (pause)</option></select>
+  </label>
+ </div>
+ <p class="m" id="tmsg">Travaille sans interruption, puis fais une pause de 5 minutes.</p>
+</section>
+</div>
+
+<script>
+(function(){
+var KEY="revisions-v1", tasks=[], filter="all", colors=["#2d4fd6","#d9822b","#1f9d74","#b23f8f","#7a5af8","#c63d3d","#0f8aa6"], subjColor={};
+function load(){try{var r=localStorage.getItem(KEY);if(r)tasks=JSON.parse(r)||[]}catch(e){tasks=[]}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(tasks))}catch(e){}}
+function iso(d){var m=d.getMonth()+1,j=d.getDate();return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(j<10?"0":"")+j}
+function col(s){var k=s.toLowerCase();if(!subjColor[k])subjColor[k]=colors[Object.keys(subjColor).length%colors.length];return subjColor[k]}
+function fmt(s){var p=s.split("-");return new Date(+p[0],p[1]-1,+p[2]).toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"})}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var $=function(i){return document.getElementById(i)};
+function render(){
+ var today=iso(new Date());
+ tasks.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
+ tasks.forEach(function(t){col(t.subj)});
+ var done=tasks.filter(function(t){return t.done}).length, pct=tasks.length?Math.round(done/tasks.length*100):0;
+ $("fill").style.width=pct+"%";
+ $("stat").textContent=tasks.length?done+" sur "+tasks.length+" séances terminées ("+pct+" %)":"Aucune séance pour l’instant";
+ $("subjects").innerHTML=Object.keys(subjColor).map(function(s){return '<option value="'+esc(s)+'">'}).join("");
+ // semaine
+ var w="",d0=new Date();
+ for(var i=0;i<7;i++){var d=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+i),k=iso(d);
+  var items=tasks.filter(function(t){return t.date===k}).map(function(t){return '<span class="chip'+(t.done?' done':'')+'" style="--c:'+col(t.subj)+'">'+esc(t.subj)+' · '+t.dur+' min</span>'}).join("");
+  w+='<div class="day'+(i===0?' today':'')+'"><h3>'+(i===0?"Aujourd’hui":d.toLocaleDateString("fr-FR",{weekday:"short",day:"numeric"}))+'</h3>'+(items||'<span class="m">Libre</span>')+'</div>'}
+ $("week").innerHTML=w;
+ // liste
+ var shown=tasks.filter(function(t){return filter==="all"||(filter==="done"?t.done:!t.done)});
+ $("list").innerHTML=shown.length?shown.map(function(t){
+  var late=!t.done&&t.date<today;
+  return '<li class="'+(t.done?'done':'')+'" style="--c:'+col(t.subj)+'"><input type="checkbox" data-id="'+t.id+'" aria-label="Terminée" '+(t.done?'checked':'')+'><div><div class="t">'+esc(t.subj)+' : '+esc(t.title)+'</div><div class="m">'+fmt(t.date)+' · '+t.dur+' min'+(late?' · <span class="late">En retard</span>':'')+'</div></div><button data-del="'+t.id+'">Supprimer</button></li>'}).join(""):'<li class="empty" style="border:0;display:block">Rien à afficher. Ajoute ta première séance ci-dessus.</li>';
+}
+$("f").addEventListener("submit",function(e){e.preventDefault();
+ tasks.push({id:Date.now()+"",subj:$("subj").value.trim(),title:$("title").value.trim(),date:$("date").value,dur:+$("dur").value||30,done:false});
+ save();$("title").value="";render()});
+$("list").addEventListener("click",function(e){
+ var id=e.target.getAttribute("data-id"),del=e.target.getAttribute("data-del");
+ if(id){tasks.forEach(function(t){if(t.id===id)t.done=e.target.checked});save();render()}
+ if(del){tasks=tasks.filter(function(t){return t.id!==del});save();render()}});
+$("filters").addEventListener("click",function(e){var f=e.target.getAttribute("data-f");if(!f)return;filter=f;
+ [].forEach.call(this.children,function(b){b.classList.toggle("on",b===e.target)});render()});
+// minuteur
+var left=1500,iv=null;
+function show(){var m=Math.floor(left/60),s=left%60;$("clock").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s}
+function setLen(){clearInterval(iv);iv=null;left=+$("len").value*60;$("go").textContent="Démarrer";show()}
+$("len").addEventListener("change",setLen);
+$("reset").addEventListener("click",setLen);
+$("go").addEventListener("click",function(){
+ if(iv){clearInterval(iv);iv=null;this.textContent="Reprendre";return}
+ this.textContent="Pause";
+ iv=setInterval(function(){left--;show();if(left<=0){clearInterval(iv);iv=null;$("go").textContent="Démarrer";$("tmsg").textContent="Terminé ! Prends une vraie pause avant la suite.";left=+$("len").value*60}},1000)});
+$("date").value=iso(new Date());
+load();show();render();
+})();
+</script>
+</body>
+</html>
